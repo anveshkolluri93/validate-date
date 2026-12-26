@@ -12,8 +12,10 @@ function validateDate(dateValue, responseType = "string", dateFormat = null) {
     throw new Error("dateFormat must be a string.");
   }
 
+  dateValue = dateValue.trim();
+
   // Throw an exception for empty dateValue
-  if (dateValue.trim() === "") {
+  if (dateValue === "") {
     throw new Error("dateValue cannot be empty.");
   }
 
@@ -77,8 +79,10 @@ function dateValidator(dateValue, responses, dateFormat) {
 
     // let dateSeparator = dateValue.includes("-") ? "-" : "/";
 
+    const escapedSeparator = dateSeparator.replace(/[.*+?^${}()|[\]\\]/, "\\$&");
+
     let formatRegex = new RegExp(
-      `(\\d{${formatSplit[0].length}})(${dateSeparator})(\\d{${formatSplit[1].length}})(${dateSeparator})(\\d{${formatSplit[2].length}})`
+      `^(\\d{${formatSplit[0].length}})(${escapedSeparator})(\\d{${formatSplit[1].length}})(${escapedSeparator})(\\d{${formatSplit[2].length}})$`
     );
 
     let dayPosition = getAllIndexes(
@@ -100,6 +104,9 @@ function dateValidator(dateValue, responses, dateFormat) {
 
     if (formatRegex.test(dateValue)) {
       const dateSplit = dateValue.split(dateSeparator);
+
+      if (!dateSplit.every((datePart) => /^\d+$/.test(datePart))) return responses[0];
+
       const day = Number(dateSplit[dayPosition]);
       const month = Number(dateSplit[monthPosition]);
       const year = Number(dateSplit[yearPosition]);

@@ -66,7 +66,24 @@ describe('validateDate function', () => {
         expect(validateDate('2023/20/07', 'string', 'yyyy-mm-dd')).toBe('Invalid Format');
         expect(validateDate('20-07-2023', 'string', 'dd/mm/yy')).toBe('Invalid Format');
 
-        // Format mismatch leading to invalid date.
-        expect(validateDate('07/20/2023', 'string', 'yy/mm/dd')).toBe('Invalid Date');
+        // Year length does not match the format.
+        expect(validateDate('07/20/2023', 'string', 'yy/mm/dd')).toBe('Invalid Format');
+    });
+
+    // Test dates surrounded by junk characters
+    it.each(['junk2024-02-28junk', '2024-02-28extra', 'x02/02/2001x', '02/02/2001junk'])(
+        'should reject junk around a date: %s', (date) => {
+            expect(validateDate(date, 'boolean')).toBe(false);
+            expect(validateDate(date)).toBe('Invalid Format');
+        });
+
+    it('should still validate clean dates', () => {
+        expect(validateDate('2024-02-28', 'boolean')).toBe(true);
+        expect(validateDate('2024-13-01', 'boolean')).toBe(false);
+    });
+
+    it('should ignore whitespace around a date', () => {
+        expect(validateDate(' 2024-02-28 ', 'boolean')).toBe(true);
+        expect(validateDate('2024-02-28\n', 'boolean')).toBe(true);
     });
 });
