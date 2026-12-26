@@ -1,6 +1,6 @@
 {
   "name": "validate-date",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "date validation",
   "main": "validate-date.js",
   "scripts": {
@@ -29,6 +29,5 @@
     "invalid date",
     "invalid format",
     "invalid date format"
-    ]
+  ]
 }
-
